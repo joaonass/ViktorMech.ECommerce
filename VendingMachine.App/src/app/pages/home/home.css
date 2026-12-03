@@ -1,0 +1,80 @@
+.header {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  width: 100%;
+  padding: 0px 50px;
+  border-bottom: 1px solid #292929;
+}
+
+.header__brand {
+  display: flex;
+  justify-self: start;
+  gap: 20px;
+}
+
+.header__nav {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+.header__nav a{
+    color:inherit;
+    text-decoration:none;
+}
+
+.header__cart {
+  justify-self: end;
+}
+
+.header__cart a {
+  color: inherit;
+  text-decoration: none;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  min-height: 650px;
+  background: var(--color-background);
+  overflow: hidden;
+}
+
+/* Lado esquerdo */
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: #D3D3D3;
+  padding: 60px;
+  z-index: 2;
+}
+
+.hero-label {
+  color: var(--color-primary);
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+.hero h1 {
+  color: var(--color-white);
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 1;
+}
+
+.hero p {
+  color: var(--color-gray);
+}
+
+/* Lado direito */
+.hero-image-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}

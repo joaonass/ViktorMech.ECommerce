@@ -19,7 +19,7 @@ namespace VendingMachine.Domain.ValueObjects
 
         private static void Validar(int quantidade)
         {
-            if (quantidade <= 0)
+            if (quantidade < 0)
             {
                 throw new DomainException("O estoque não pode ser negativo nem zero.");
             }

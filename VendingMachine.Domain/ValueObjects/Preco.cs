@@ -9,7 +9,7 @@ namespace VendingMachine.Domain.ValueObjects
         public decimal Valor { get; } 
         private Preco() { }
         public Preco(decimal preco)
-        {
+        { 
             Validar(preco);
 
             Valor = preco;
