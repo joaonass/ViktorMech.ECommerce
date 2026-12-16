@@ -1,0 +1,122 @@
+<section class="loadout" aria-labelledby="loadout-titulo">
+  <div class="loadout__inner">
+
+    <header class="loadout__header">
+      <div>
+        <span class="loadout__label">LOADOUT // BODY MAP</span>
+        <h2 class="loadout__title" id="loadout-titulo">BUILD YOUR LOADOUT</h2>
+      </div>
+      <p class="loadout__note">Escolha uma zona do corpo para explorar a categoria.</p>
+    </header>
+
+    <div class="loadout__stage">
+      <div class="loadout__canvas">
+
+        <svg class="loadout__figure" viewBox="0 0 1000 720" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <pattern id="loadout-scan" width="8" height="8" patternUnits="userSpaceOnUse">
+              <path d="M0 4H8" stroke="#d3d3d3" stroke-opacity=".16" stroke-width="1" />
+            </pattern>
+            <linearGradient id="loadout-sweep" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ff3b30" stop-opacity="0" />
+              <stop offset="1" stop-color="#ff3b30" stop-opacity=".28" />
+            </linearGradient>
+            <path id="lo-torso" d="M500 152L484 152C466 158 440 164 422 174C424 196 430 216 434 236C438 262 446 282 446 298C446 322 434 336 432 352L500 352Z" />
+            <path id="lo-legs" d="M432 352C426 384 428 412 434 442C440 472 442 492 440 512C436 540 430 560 434 584C438 610 444 636 444 656L436 684C434 690 436 694 444 694L474 694C478 694 476 688 474 682L472 656C472 630 474 606 474 584C474 560 478 540 476 512C476 480 482 440 486 412C490 392 496 382 500 376L500 352Z" />
+            <path id="lo-arm" d="M424 172C408 174 398 186 394 204C390 236 388 262 386 290C384 312 380 332 374 352C372 360 368 372 366 388C364 400 366 410 372 412L384 414C390 412 392 402 392 392C392 378 396 366 398 354C402 336 410 312 416 290C420 270 426 254 430 236C428 214 428 190 424 172Z" />
+          </defs>
+
+          <ellipse class="loadout__ground" cx="500" cy="702" rx="170" ry="9" />
+
+          <g class="loadout__body">
+            <use href="#lo-torso" class="loadout__shape" />
+            <use href="#lo-torso" class="loadout__shape" transform="matrix(-1 0 0 1 1000 0)" />
+            <use href="#lo-legs" class="loadout__shape" />
+            <use href="#lo-legs" class="loadout__shape" transform="matrix(-1 0 0 1 1000 0)" />
+            <use href="#lo-arm" class="loadout__shape" />
+            <use href="#lo-arm" class="loadout__shape" transform="matrix(-1 0 0 1 1000 0)" />
+            <path class="loadout__shape" d="M500 44C524 44 534 66 533 88C532 110 520 132 500 134C480 132 468 110 467 88C466 66 476 44 500 44Z" />
+            <path class="loadout__shape" d="M484 126V154M516 126V154" />
+          </g>
+
+          <g class="loadout__detail">
+            <path d="M440 212Q500 226 560 212M446 262Q500 272 554 262M446 298Q500 308 554 298M436 352Q500 366 564 352" />
+            <path d="M444 504Q458 512 474 504M440 584Q457 592 472 584" />
+            <path d="M500 152V352" stroke-dasharray="3 5" />
+            <path d="M493 164H507M493 178H507M493 192H507M493 206H507M493 220H507M493 234H507M493 248H507M493 262H507M493 276H507M493 290H507M493 304H507M493 318H507M493 332H507M493 346H507" />
+            <circle cx="424" cy="184" r="4" />
+            <circle cx="576" cy="184" r="4" />
+            <circle cx="404" cy="290" r="4" />
+            <circle cx="596" cy="290" r="4" />
+            <circle cx="384" cy="352" r="3" />
+            <circle cx="616" cy="352" r="3" />
+            <circle cx="448" cy="360" r="4" />
+            <circle cx="552" cy="360" r="4" />
+            <circle cx="458" cy="512" r="4" />
+            <circle cx="542" cy="512" r="4" />
+            <ellipse cx="500" cy="76" rx="22" ry="20" stroke-dasharray="2 4" />
+            <path d="M474 92Q485 85 496 92Q485 99 474 92ZM504 92Q515 85 526 92Q515 99 504 92Z" />
+            <circle cx="485" cy="92" r="2" class="loadout__dot" />
+            <circle cx="515" cy="92" r="2" class="loadout__dot" />
+            <path d="M500 208L517 218V238L500 248L483 238V218Z" />
+          </g>
+
+          <g class="loadout__zones">
+            <ellipse class="loadout__zone" data-zone="neural" cx="500" cy="76" rx="22" ry="20" />
+            <path class="loadout__zone" data-zone="optic" d="M474 92Q485 85 496 92Q485 99 474 92ZM504 92Q515 85 526 92Q515 99 504 92Z" />
+            <use href="#lo-arm" class="loadout__zone" data-zone="limbs" />
+            <use href="#lo-arm" class="loadout__zone" data-zone="limbs" transform="matrix(-1 0 0 1 1000 0)" />
+            <path class="loadout__zone" data-zone="power" d="M500 208L517 218V238L500 248L483 238V218Z" />
+            <use href="#lo-torso" class="loadout__zone" data-zone="dermal" />
+            <use href="#lo-torso" class="loadout__zone" data-zone="dermal" transform="matrix(-1 0 0 1 1000 0)" />
+            <use href="#lo-legs" class="loadout__zone" data-zone="exo" />
+            <use href="#lo-legs" class="loadout__zone" data-zone="exo" transform="matrix(-1 0 0 1 1000 0)" />
+          </g>
+
+          <g class="loadout__scan">
+            <rect x="340" y="0" width="320" height="56" fill="url(#loadout-sweep)" />
+            <rect x="340" y="55" width="320" height="1.5" fill="#ff3b30" />
+          </g>
+        </svg>
+
+        <ul class="loadout__nodes">
+          @for (n of nodes; track n.zone) {
+          <li>
+            <a class="loadout-node" [href]="n.href" [attr.data-zone]="n.zone" [attr.data-side]="n.side"
+               [style.--hx]="n.hx" [style.--hy]="n.hy" [style.--ly]="n.ly">
+              <svg class="loadout-node__line" viewBox="0 0 1000 720" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path class="loadout-node__trace" [attr.d]="n.path" />
+                <path class="loadout-node__pulse" pathLength="100" [attr.d]="n.path" />
+              </svg>
+              <span class="loadout-node__marker" aria-hidden="true">{{ n.n }}</span>
+              <span class="loadout-node__label">
+                <span class="loadout-node__tag">{{ n.tag }}</span>
+                <strong class="loadout-node__name">{{ n.name }}</strong>
+                <span class="loadout-node__text">{{ n.text }}</span>
+                <span class="loadout-node__cta">Explorar <span aria-hidden="true">→</span></span>
+              </span>
+            </a>
+          </li>
+          }
+        </ul>
+
+      </div>
+    </div>
+
+    <ol class="loadout__legend" aria-hidden="true">
+      @for (n of nodes; track n.zone) {
+      <li>
+        <a class="loadout__legend-item" [href]="n.href" tabindex="-1">
+          <span class="loadout__legend-index">{{ n.n }}</span>
+          <span class="loadout__legend-body">
+            <strong>{{ n.name }}</strong>
+            <span>{{ n.text }}</span>
+          </span>
+          <span>→</span>
+        </a>
+      </li>
+      }
+    </ol>
+
+  </div>
+</section>

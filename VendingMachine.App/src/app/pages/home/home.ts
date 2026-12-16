@@ -1,11 +1,10 @@
 import { Component } from '@angular/core';
+import { BodyMap } from './components/body-map';
 
 @Component({
   selector: 'app-home',
-  standalone: true,
+  imports: [BodyMap],
   templateUrl: './home.html',
   styleUrl: './home.css'
 })
-export class Home {
-
-}
+export class Home { }

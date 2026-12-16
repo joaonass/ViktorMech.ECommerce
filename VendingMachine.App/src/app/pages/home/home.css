@@ -800,7 +800,156 @@
   font-size: 13px;
   line-height: 1.6;
 }
+/* Faixa "Sobre" v2: substitui o bloco anterior */
+.about {
+  background: var(--color-background);
+}
 
+/* painel escuro com grade, canto cortado e cantoneiras */
+.about__frame {
+  --red: #ff3b30;
+  --grid: rgba(220, 230, 235, 0.07);
+  --corner: linear-gradient(rgba(235, 240, 245, 0.8), rgba(235, 240, 245, 0.8));
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  padding: clamp(96px, 11vw, 150px) clamp(28px, 4vw, 64px) clamp(40px, 5vw, 72px);
+  color: #d3d3d3;
+  background:
+    var(--corner) left 16px top 16px / 22px 1px no-repeat,
+    var(--corner) left 16px top 16px / 1px 22px no-repeat,
+    var(--corner) right 16px bottom 16px / 22px 1px no-repeat,
+    var(--corner) right 16px bottom 16px / 1px 22px no-repeat,
+    linear-gradient(to right, var(--grid) 1px, transparent 1px) 0 0 / 46px 62px,
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px) 0 0 / 46px 62px,
+    var(--color-stage);
+  clip-path: polygon(0 0, calc(100% - 32px) 0, 100% 32px, 100% 100%, 0 100%);
+}
+
+/* trilhas de circuito: acendem em vermelho no hover */
+.about__frame::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: -1;
+  width: min(65%, 600px);
+  aspect-ratio: 600 / 220;
+  background: #d3d3d3;
+  opacity: 0.3;
+  --pcb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 220' fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M600 30H430L400 60H240M600 48H440L410 78H300M600 66H450L420 96H370M600 84H470L440 114V150M520 0V30M480 0V48M180 60H120L90 30H0M192 45V34M210 45V34M228 45V34M192 75V86M210 75V86M228 75V86'/%3E%3Cpath d='M180 45H240V75H180Z'/%3E%3Ccircle cx='300' cy='78' r='5'/%3E%3Ccircle cx='370' cy='96' r='5'/%3E%3Ccircle cx='440' cy='155' r='5'/%3E%3C/svg%3E");
+  -webkit-mask: var(--pcb) top right / contain no-repeat;
+  mask: var(--pcb) top right / contain no-repeat;
+  transition: background-color 0.4s ease, opacity 0.4s ease;
+}
+
+.about__frame:hover::before {
+  background: var(--red);
+  opacity: 0.85;
+}
+
+/* linha vermelha na base, como nos cards */
+.about__frame::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--red);
+  transform: scaleX(0.18);
+  transform-origin: left;
+  transition: transform 0.6s ease;
+}
+
+.about__frame:hover::after {
+  transform: scaleX(1);
+}
+
+.about__frame > div:first-child {
+  padding-right: clamp(24px, 4vw, 56px);
+}
+
+.about__frame > div:last-child {
+  padding-left: clamp(24px, 4vw, 56px);
+  border-left: 1px dashed rgba(211, 211, 211, 0.3);
+}
+
+.about .categories-label {
+  color: #8a8a8a;
+}
+
+.about .categories-label::before {
+  background: var(--red);
+}
+
+/* título preenchido com circuito, como na faixa animada */
+.about .categories-title {
+  color: transparent;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='60' fill='none' stroke='%23ff3b30' stroke-width='2'%3E%3Cpath d='M0 15H35L45 25H100M0 45H55L65 35H100M20 0V15M80 60V35'/%3E%3Ccircle cx='35' cy='15' r='3'/%3E%3Ccircle cx='65' cy='35' r='3'/%3E%3C/svg%3E") 0 0 / 100px 60px #d3d3d3;
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-transform: uppercase;
+}
+
+.about__lead {
+  margin: 0 0 16px;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.about__text {
+  max-width: 54ch;
+  margin: 0;
+  color: #a8a8a8;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.about__actions {
+  display: flex;
+  margin-top: 28px;
+}
+
+.about .btn--primary {
+  border-color: #d3d3d3;
+  background: #d3d3d3;
+  color: #141414;
+}
+
+.about .btn--primary:hover {
+  border-color: var(--red);
+  background: var(--red);
+  color: #ffffff;
+}
+
+.about .btn:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: -6px;
+}
+
+@media (max-width: 900px) {
+  .about__frame {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .about__frame > div:first-child {
+    padding-right: 0;
+  }
+
+  .about__frame > div:last-child {
+    padding: 28px 0 0;
+    border-left: 0;
+    border-top: 1px dashed rgba(211, 211, 211, 0.3);
+  }
+}
 .footer {
   position: relative;
   overflow: hidden;
@@ -1130,6 +1279,9 @@
   .footer__bottom p {
     margin: 0;
   }
+
+
+
 
 @media (max-width: 1024px) {
   .trust__list {
