@@ -1,17 +1,88 @@
+/* ==========================================================================
+   LOADOUT // BODY MAP
+   Tokens locais (--lo-*) derivados dos globais: --color-stage, --gutter,
+   --font-mono e --font-display. Tudo que se repete mora aqui, no topo.
+   ========================================================================== */
+
 .loadout {
+  /* ---- cor ---------------------------------------------------------------- */
   --lo-red: #ff3b30;
-  --lo-line: rgba(211, 211, 211, 0.3);
+  --lo-ink-1: #e6e6e6; /* títulos */
+  --lo-ink-2: #d3d3d3; /* texto base e traço do corpo */
+  --lo-ink-3: #a8a8a8; /* texto secundário */
+  --lo-ink-4: #8a8a8a; /* rótulos */
+  --lo-rule: #292929; /* divisórias */
+  --lo-line: color-mix(in srgb, var(--lo-ink-2) 30%, transparent);
+  --lo-edge: color-mix(in srgb, var(--lo-ink-2) 60%, transparent);
+  --lo-edge-hi: color-mix(in srgb, var(--lo-ink-2) 75%, transparent);
+  --lo-raise: color-mix(in srgb, var(--color-stage) 94%, var(--lo-ink-2));
+  --lo-panel: color-mix(in srgb, var(--lo-raise) 82%, transparent);
+  --lo-panel-on: color-mix(in srgb, var(--lo-red) 9%, var(--lo-panel));
+  --lo-glow: color-mix(in srgb, var(--lo-red) 45%, transparent);
+  --lo-grid: color-mix(in srgb, #dce6eb 5%, transparent);
+
+  /* ---- tipografia --------------------------------------------------------- */
+  --lo-fs-2xs: 0.6875rem; /* 11px */
+  --lo-fs-xs: 0.75rem; /* 12px */
+  --lo-fs-sm: 0.8125rem; /* 13px */
+  --lo-fs-title: clamp(2.25rem, 5vw, 4.5rem);
+  --lo-fs-name: clamp(0.95rem, 1.6vw, 1.3rem);
+  --lo-fs-text: clamp(0.656rem, 1vw, 0.78rem); /* 10.5px – 12.5px */
+
+  /* ---- geometria (o viewBox do SVG é 1000 x 720) -------------------------- */
+  --lo-vb-w: 1000;
+  --lo-vb-h: 720;
+  --lo-canvas-max: 1080px;
+  --lo-grid-x: 46px;
+  --lo-grid-y: 62px;
+  --lo-marker: 32px;
+  --lo-hit: 44px; /* área de toque mínima do marcador */
+  --lo-label-w: 23%;
+  --lo-label-inset: 2%;
+  --lo-tick: 6px; /* cantoneira do rótulo */
+  --lo-zoom: 1; /* sobe para 1.7 no mobile */
+
+  /* ---- movimento ---------------------------------------------------------- */
+  --lo-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --lo-dur: 0.3s;
+  --lo-sweep-from: 30px;
+  --lo-sweep-to: calc(var(--lo-vb-h) * 1px - 20px);
+
+  position: relative;
+  isolation: isolate;
   padding: clamp(64px, 9vw, 120px) 0;
   overflow: hidden;
   background-color: var(--color-stage);
-  background-image: linear-gradient(to right, rgba(220, 230, 235, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(220, 230, 235, 0.05) 1px, transparent 1px);
-  background-size: 46px 62px;
-  color: #d3d3d3;
+  color: var(--lo-ink-2);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+  /* fora da tela não pinta nem roda as animações infinitas */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+/* grade de fundo: some nas bordas e concentra o olhar no corpo */
+.loadout::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, var(--lo-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--lo-grid) 1px, transparent 1px);
+  background-size: var(--lo-grid-x) var(--lo-grid-y);
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 55%, #000 30%, rgba(0, 0, 0, 0.35) 100%);
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 55%, #000 30%, rgba(0, 0, 0, 0.35) 100%);
+  pointer-events: none;
 }
 
 .loadout__inner {
   padding: 0 var(--gutter);
 }
+
+/* ==========================================================================
+   Cabeçalho
+   ========================================================================== */
 
 .loadout__header {
   display: flex;
@@ -21,7 +92,7 @@
   gap: 20px 40px;
   margin-bottom: clamp(24px, 4vw, 48px);
   padding-bottom: 24px;
-  border-bottom: 1px solid #292929;
+  border-bottom: 1px solid var(--lo-rule);
 }
 
 .loadout__label {
@@ -29,9 +100,9 @@
   align-items: center;
   gap: 12px;
   margin-bottom: 20px;
-  color: #8a8a8a;
+  color: var(--lo-ink-4);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--lo-fs-xs);
   font-weight: 500;
   letter-spacing: 0.24em;
 }
@@ -45,22 +116,29 @@
 
 .loadout__title {
   margin: 0;
-  color: #e6e6e6;
+  color: var(--lo-ink-1);
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  font-size: var(--lo-fs-title);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .loadout__note {
   max-width: 34ch;
   margin: 0;
-  color: #a8a8a8;
+  color: var(--lo-ink-3);
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--lo-fs-sm);
+  line-height: 1.5;
   letter-spacing: 0.06em;
+  text-wrap: pretty;
 }
+
+/* ==========================================================================
+   Palco e figura
+   ========================================================================== */
 
 .loadout__stage {
   position: relative;
@@ -70,16 +148,19 @@
 .loadout__canvas {
   position: relative;
   width: 100%;
-  max-width: 1080px;
-  aspect-ratio: 1000 / 720;
-  margin: 0 auto;
+  max-width: var(--lo-canvas-max);
+  aspect-ratio: var(--lo-vb-w) / var(--lo-vb-h);
+  margin-inline: auto;
+  /* permite dimensionar o texto dos rótulos pelo canvas (cqi), não pela janela */
+  container-type: inline-size;
 }
 
+  /* névoa vermelha atrás do corpo */
   .loadout__canvas::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: radial-gradient(ellipse 28% 52% at 50% 52%, rgba(255, 59, 48, 0.12), transparent 70%);
+    background: radial-gradient(ellipse 28% 52% at 50% 52%, color-mix(in srgb, var(--lo-red) 12%, transparent), transparent 70%);
     pointer-events: none;
   }
 
@@ -88,11 +169,24 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* torso, pernas e braço são desenhados via <use>: o vector-effect
+   só vale se estiver na origem (<defs>), não no <use> */
+.loadout__figure defs path[id^="lo-"] {
+  vector-effect: non-scaling-stroke;
+}
+
+.loadout__body,
+.loadout__detail {
+  transition: opacity var(--lo-dur) var(--lo-ease);
 }
 
 .loadout__shape {
   fill: url(#loadout-scan);
-  stroke: rgba(211, 211, 211, 0.6);
+  stroke: var(--lo-edge);
   stroke-width: 1.2;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
@@ -106,10 +200,13 @@
   vector-effect: non-scaling-stroke;
 }
 
+/* anatomia: linha de apoio, sempre mais discreta que o contorno */
 .loadout__detail {
   fill: none;
-  stroke: rgba(211, 211, 211, 0.3);
+  stroke: var(--lo-line);
   stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
 
@@ -118,7 +215,7 @@
   }
 
   .loadout__detail .loadout__dot {
-    fill: rgba(211, 211, 211, 0.6);
+    fill: var(--lo-edge);
     stroke: none;
   }
 
@@ -128,42 +225,49 @@
   stroke-width: 1.5;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
-  transition: fill 0.3s ease, stroke 0.3s ease;
+  transition: fill var(--lo-dur) var(--lo-ease), stroke var(--lo-dur) var(--lo-ease);
 }
 
+/* zona ativa: acende no corpo quando o nó correspondente recebe hover/foco */
 .loadout__stage:has(.loadout-node[data-zone="neural"]:is(:hover, :focus-visible)) .loadout__zone[data-zone="neural"],
 .loadout__stage:has(.loadout-node[data-zone="optic"]:is(:hover, :focus-visible)) .loadout__zone[data-zone="optic"],
 .loadout__stage:has(.loadout-node[data-zone="limbs"]:is(:hover, :focus-visible)) .loadout__zone[data-zone="limbs"],
 .loadout__stage:has(.loadout-node[data-zone="power"]:is(:hover, :focus-visible)) .loadout__zone[data-zone="power"],
 .loadout__stage:has(.loadout-node[data-zone="dermal"]:is(:hover, :focus-visible)) .loadout__zone[data-zone="dermal"],
 .loadout__stage:has(.loadout-node[data-zone="exo"]:is(:hover, :focus-visible)) .loadout__zone[data-zone="exo"] {
-  fill: rgba(255, 59, 48, 0.24);
+  fill: color-mix(in srgb, var(--lo-red) 24%, transparent);
   stroke: var(--lo-red);
 }
 
+/* enquanto há uma zona ativa, o resto do corpo recua */
+.loadout__stage:has(.loadout-node:is(:hover, :focus-visible)) :is(.loadout__body, .loadout__detail) {
+  opacity: 0.55;
+}
+
 .loadout__scan {
+  pointer-events: none;
   animation: loadout-sweep 7s linear infinite;
 }
 
 @keyframes loadout-sweep {
   0% {
-    transform: translateY(30px);
+    transform: translateY(var(--lo-sweep-from));
     opacity: 0;
   }
 
-  10% {
-    opacity: 1;
-  }
-
-  90% {
+  10%, 90% {
     opacity: 1;
   }
 
   100% {
-    transform: translateY(700px);
+    transform: translateY(var(--lo-sweep-to));
     opacity: 0;
   }
 }
+
+/* ==========================================================================
+   Nós (marcador + linha + rótulo)
+   ========================================================================== */
 
 .loadout__nodes {
   margin: 0;
@@ -174,6 +278,7 @@
 .loadout-node {
   color: inherit;
   text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .loadout-node__line {
@@ -196,7 +301,7 @@
 .loadout-node__trace {
   stroke: var(--lo-line);
   stroke-width: 1.25;
-  transition: stroke 0.3s ease;
+  transition: stroke var(--lo-dur) var(--lo-ease);
 }
 
 .loadout-node__pulse {
@@ -207,26 +312,45 @@
   opacity: 0;
 }
 
+/* ---- marcador ------------------------------------------------------------ */
+
 .loadout-node__marker {
   position: absolute;
-  left: calc(var(--hx) * 0.1%);
-  top: calc(var(--hy) / 7.2 * 1%);
+  left: calc(var(--hx) / var(--lo-vb-w) * 100%);
+  top: calc(var(--hy) / var(--lo-vb-h) * 100%);
   z-index: 2;
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  border: 1px solid rgba(211, 211, 211, 0.75);
+  width: var(--lo-marker);
+  height: var(--lo-marker);
+  border: 1px solid var(--lo-edge-hi);
   border-radius: 50%;
-  background: rgba(20, 20, 20, 0.78);
-  color: #e6e6e6;
+  background: var(--lo-panel);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  color: var(--lo-ink-1);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--lo-fs-2xs);
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
   transform: translate(-50%, -50%);
-  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+  transition:
+    background-color var(--lo-dur) var(--lo-ease),
+    border-color var(--lo-dur) var(--lo-ease),
+    color var(--lo-dur) var(--lo-ease),
+    box-shadow var(--lo-dur) var(--lo-ease),
+    transform var(--lo-dur) var(--lo-ease);
 }
 
+  /* área de toque de 44px, independente do tamanho visual */
+  .loadout-node__marker::before {
+    content: "";
+    position: absolute;
+    inset: calc((var(--lo-marker) - var(--lo-hit)) / 2);
+    border-radius: 50%;
+  }
+
+  /* anel de "ping" */
   .loadout-node__marker::after {
     content: "";
     position: absolute;
@@ -234,16 +358,26 @@
     border: 1px solid var(--lo-red);
     border-radius: 50%;
     opacity: 0;
-    animation: loadout-ping 3s ease-out infinite;
+    animation: loadout-ping 3.6s ease-out infinite;
   }
 
-li:nth-child(even) .loadout-node__marker::after {
-  animation-delay: 0.5s;
+/* ritmo escalonado, sem depender de índice no HTML */
+.loadout__nodes > li:nth-child(3n + 2) .loadout-node__marker::after {
+  animation-delay: 0.6s;
+}
+
+.loadout__nodes > li:nth-child(3n) .loadout-node__marker::after {
+  animation-delay: 1.2s;
+}
+
+/* durante a interação, os anéis param: sobra só o foco */
+.loadout__stage:has(.loadout-node:is(:hover, :focus-visible)) .loadout-node__marker::after {
+  animation: none;
 }
 
 @keyframes loadout-ping {
   0% {
-    opacity: 0.8;
+    opacity: 0.6;
     transform: scale(0.7);
   }
 
@@ -253,64 +387,119 @@ li:nth-child(even) .loadout-node__marker::after {
   }
 }
 
+/* ---- rótulo -------------------------------------------------------------- */
+
 .loadout-node__label {
   position: absolute;
-  top: calc(var(--ly) / 7.2 * 1%);
+  top: calc(var(--ly) / var(--lo-vb-h) * 100%);
   z-index: 2;
   display: flex;
   flex-direction: column;
   gap: 4px;
-  width: 23%;
+  width: var(--lo-label-w);
   padding: 12px 14px;
-  border: 1px solid #292929;
-  background: rgba(20, 20, 20, 0.78);
+  border: 1px solid var(--lo-rule);
+  background: var(--lo-panel);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   transform: translateY(-50%);
-  transition: border-color 0.3s ease, background-color 0.3s ease;
+  transition:
+    border-color var(--lo-dur) var(--lo-ease),
+    background-color var(--lo-dur) var(--lo-ease);
 }
 
+  /* cantoneiras de HUD: 6px em repouso, 12px e vermelhas no hover */
+  .loadout-node__label::before,
+  .loadout-node__label::after {
+    content: "";
+    position: absolute;
+    width: var(--lo-tick);
+    height: var(--lo-tick);
+    border: 0 solid var(--lo-edge);
+    pointer-events: none;
+    transition:
+      width var(--lo-dur) var(--lo-ease),
+      height var(--lo-dur) var(--lo-ease),
+      border-color var(--lo-dur) var(--lo-ease);
+  }
+
+  .loadout-node__label::before {
+    top: -1px;
+    left: -1px;
+    border-top-width: 1px;
+    border-left-width: 1px;
+  }
+
+  .loadout-node__label::after {
+    right: -1px;
+    bottom: -1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+  }
+
 .loadout-node[data-side="left"] .loadout-node__label {
-  right: 75%;
+  left: var(--lo-label-inset);
   align-items: flex-end;
   text-align: right;
 }
 
 .loadout-node[data-side="right"] .loadout-node__label {
-  left: 75%;
+  right: var(--lo-label-inset);
 }
 
 .loadout-node__tag {
-  color: #8a8a8a;
+  color: var(--lo-ink-4);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--lo-fs-2xs);
   letter-spacing: 0.2em;
 }
 
 .loadout-node__name {
-  color: #e6e6e6;
+  color: var(--lo-ink-1);
   font-family: var(--font-display);
-  font-size: clamp(0.95rem, 1.6vw, 1.3rem);
+  font-size: var(--lo-fs-name);
   font-weight: 700;
   letter-spacing: 0.01em;
   line-height: 1.1;
   text-transform: uppercase;
+  text-wrap: balance;
 }
 
 .loadout-node__text {
-  color: #a8a8a8;
+  color: var(--lo-ink-3);
   font-family: var(--font-mono);
-  font-size: clamp(10.5px, 1vw, 12.5px);
+  font-size: var(--lo-fs-text);
   line-height: 1.5;
+  text-wrap: pretty;
 }
 
 .loadout-node__cta {
   margin-top: 6px;
-  color: #d3d3d3;
+  color: var(--lo-ink-2);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--lo-fs-2xs);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  transition: color 0.3s ease;
+  transition: color var(--lo-dur) var(--lo-ease);
 }
+
+  .loadout-node__cta > span {
+    display: inline-block;
+    transition: transform var(--lo-dur) var(--lo-ease);
+  }
+
+/* tipografia proporcional ao canvas, onde há suporte a container query units */
+@supports (font-size: 1cqi) {
+  .loadout-node__name {
+    font-size: clamp(0.95rem, 1.7cqi, 1.3rem);
+  }
+
+  .loadout-node__text {
+    font-size: clamp(0.656rem, 1.1cqi, 0.78rem);
+  }
+}
+
+/* ---- estados: hover e foco por teclado ----------------------------------- */
 
 .loadout-node:is(:hover, :focus-visible) .loadout-node__trace {
   stroke: var(--lo-red);
@@ -325,16 +514,30 @@ li:nth-child(even) .loadout-node__marker::after {
   border-color: var(--lo-red);
   background: var(--lo-red);
   color: #ffffff;
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--lo-red) 18%, transparent),
+    0 0 24px var(--lo-glow);
   transform: translate(-50%, -50%) scale(1.12);
 }
 
 .loadout-node:is(:hover, :focus-visible) .loadout-node__label {
+  border-color: color-mix(in srgb, var(--lo-red) 55%, var(--lo-rule));
+  background: var(--lo-panel-on);
+}
+
+.loadout-node:is(:hover, :focus-visible) .loadout-node__label::before,
+.loadout-node:is(:hover, :focus-visible) .loadout-node__label::after {
+  width: calc(var(--lo-tick) * 2);
+  height: calc(var(--lo-tick) * 2);
   border-color: var(--lo-red);
-  background: rgba(40, 14, 12, 0.85);
 }
 
 .loadout-node:is(:hover, :focus-visible) .loadout-node__cta {
   color: var(--lo-red);
+}
+
+.loadout-node:is(:hover, :focus-visible) .loadout-node__cta > span {
+  transform: translateX(4px);
 }
 
 .loadout-node:focus-visible {
@@ -357,28 +560,52 @@ li:nth-child(even) .loadout-node__marker::after {
   }
 }
 
+/* ==========================================================================
+   Legenda (só aparece no mobile)
+   ========================================================================== */
+
 .loadout__legend {
   display: none;
   margin: 24px 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid #292929;
+  border-top: 1px solid var(--lo-rule);
 }
 
 .loadout__legend-item {
   display: flex;
   align-items: center;
   gap: 16px;
+  min-height: 3.5rem;
   padding: 16px 0;
-  border-bottom: 1px solid #292929;
-  color: #d3d3d3;
+  border-bottom: 1px solid var(--lo-rule);
+  color: var(--lo-ink-2);
   text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--lo-dur) var(--lo-ease);
 }
+
+  .loadout__legend-item:is(:hover, :focus-visible, :active) {
+    background-color: color-mix(in srgb, var(--lo-red) 7%, transparent);
+  }
+
+  .loadout__legend-item > span:last-child {
+    color: var(--lo-ink-4);
+    transition:
+      color var(--lo-dur) var(--lo-ease),
+      transform var(--lo-dur) var(--lo-ease);
+  }
+
+  .loadout__legend-item:is(:hover, :focus-visible, :active) > span:last-child {
+    color: var(--lo-red);
+    transform: translateX(4px);
+  }
 
 .loadout__legend-index {
   color: var(--lo-red);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--lo-fs-xs);
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0.1em;
 }
 
@@ -390,23 +617,32 @@ li:nth-child(even) .loadout-node__marker::after {
 }
 
   .loadout__legend-body strong {
-    color: #e6e6e6;
+    color: var(--lo-ink-1);
     font-family: var(--font-display);
     font-size: 1.05rem;
     text-transform: uppercase;
   }
 
   .loadout__legend-body span {
-    color: #a8a8a8;
+    color: var(--lo-ink-3);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--lo-fs-xs);
   }
 
+/* ==========================================================================
+   Mobile: o corpo ocupa 170% da largura, centralizado; rótulos viram legenda
+   ========================================================================== */
+
 @media (max-width: 760px) {
+  .loadout {
+    --lo-zoom: 1.7;
+    --lo-marker: 26px;
+  }
+
   .loadout__canvas {
-    width: 170%;
+    width: calc(var(--lo-zoom) * 100%);
     max-width: none;
-    margin-left: -35%;
+    margin-inline: calc((1 - var(--lo-zoom)) * 50%);
   }
 
   .loadout-node__line {
@@ -414,11 +650,10 @@ li:nth-child(even) .loadout-node__marker::after {
   }
 
   .loadout-node__marker {
-    width: 26px;
-    height: 26px;
-    font-size: 10px;
+    font-size: 0.625rem;
   }
 
+  /* rótulo continua no DOM para leitores de tela, mas some da vista */
   .loadout-node__label {
     width: 1px;
     height: 1px;
@@ -426,6 +661,7 @@ li:nth-child(even) .loadout-node__marker::after {
     overflow: hidden;
     border: 0;
     clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .loadout__legend {
@@ -433,19 +669,50 @@ li:nth-child(even) .loadout-node__marker::after {
   }
 }
 
+/* ==========================================================================
+   Preferências do sistema
+   ========================================================================== */
+
 @media (prefers-reduced-motion: reduce) {
-  .loadout__scan {
+  /* transições viram instantâneas pelo token; loops somem */
+  .loadout {
+    --lo-dur: 0s;
+  }
+
+  .loadout__scan,
+  .loadout-node__pulse,
+  .loadout-node__marker::after {
     display: none;
   }
 
-  .loadout *,
-  .loadout *::before,
-  .loadout *::after {
-    animation: none !important;
-    transition: none !important;
+  .loadout-node:is(:hover, :focus-visible) .loadout-node__marker {
+    transform: translate(-50%, -50%);
   }
 
-  .loadout-node__pulse {
-    display: none;
+  .loadout-node:is(:hover, :focus-visible) .loadout-node__cta > span,
+  .loadout__legend-item:is(:hover, :focus-visible, :active) > span:last-child {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .loadout__shape {
+    fill: none;
+    stroke: CanvasText;
+  }
+
+  .loadout__detail {
+    stroke: GrayText;
+  }
+
+  .loadout-node__marker,
+  .loadout-node__label {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+
+  .loadout-node:is(:hover, :focus-visible) .loadout-node__marker,
+  .loadout-node:is(:hover, :focus-visible) .loadout-node__label {
+    border-color: Highlight;
   }
 }

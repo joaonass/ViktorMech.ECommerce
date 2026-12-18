@@ -21,54 +21,99 @@
               <stop offset="0" stop-color="#ff3b30" stop-opacity="0" />
               <stop offset="1" stop-color="#ff3b30" stop-opacity=".28" />
             </linearGradient>
-            <path id="lo-torso" d="M500 152L484 152C466 158 440 164 422 174C424 196 430 216 434 236C438 262 446 282 446 298C446 322 434 336 432 352L500 352Z" />
-            <path id="lo-legs" d="M432 352C426 384 428 412 434 442C440 472 442 492 440 512C436 540 430 560 434 584C438 610 444 636 444 656L436 684C434 690 436 694 444 694L474 694C478 694 476 688 474 682L472 656C472 630 474 606 474 584C474 560 478 540 476 512C476 480 482 440 486 412C490 392 496 382 500 376L500 352Z" />
-            <path id="lo-arm" d="M424 172C408 174 398 186 394 204C390 236 388 262 386 290C384 312 380 332 374 352C372 360 368 372 366 388C364 400 366 410 372 412L384 414C390 412 392 402 392 392C392 378 396 366 398 354C402 336 410 312 416 290C420 270 426 254 430 236C428 214 428 190 424 172Z" />
+            <path id="lo-torso" d="M500 129.5C494 129.4 487 127 481.3 122.6C480.5 132 480 141 478 147C472 153 458 155 440 161C442 176 440 196 435 208C434 236 448 272 450 302C451 326 440 350 438 374C462 378 486 386 500 392C514 386 538 378 562 374C560 350 549 326 550 302C552 272 566 236 565 208C560 196 558 176 560 161C542 155 528 153 522 147C520 141 519.5 132 518.7 122.6C513 127 506 129.4 500 129.5Z" />
+            <path id="lo-legs" d="M438 374C434 404 434 436 440 468C444 490 446 506 448 522C448 536 445 556 443 574C441 596 448 626 453 652C453 666 446 676 442 684C438 691 442 695 450 695L474 695C481 695 481 688 478 681C475 674 475 664 476 652C478 626 486 600 485 568C484 548 488 536 487 522C488 506 490 488 494 464C497 440 498 416 500 392C486 386 462 378 438 374Z" />
+            <path id="lo-arm" d="M440 161C428 160 413 167 408 188C406 212 402 246 398 278C396 292 394 304 393 312C388 332 382 360 376 392C373 404 368 416 366 432C365 446 366 456 371 461C376 466 381 466 384 460C387 454 388 446 390 440C394 436 398 428 398 420C398 414 394 412 393 406C393 402 392 399 392 396C398 372 410 350 421 326C423 312 423 296 425 276C427 254 432 230 435 208C440 196 442 177 440 161Z" />
           </defs>
 
           <ellipse class="loadout__ground" cx="500" cy="702" rx="170" ry="9" />
 
           <g class="loadout__body">
             <use href="#lo-torso" class="loadout__shape" />
-            <use href="#lo-torso" class="loadout__shape" transform="matrix(-1 0 0 1 1000 0)" />
             <use href="#lo-legs" class="loadout__shape" />
             <use href="#lo-legs" class="loadout__shape" transform="matrix(-1 0 0 1 1000 0)" />
             <use href="#lo-arm" class="loadout__shape" />
             <use href="#lo-arm" class="loadout__shape" transform="matrix(-1 0 0 1 1000 0)" />
-            <path class="loadout__shape" d="M500 44C524 44 534 66 533 88C532 110 520 132 500 134C480 132 468 110 467 88C466 66 476 44 500 44Z" />
-            <path class="loadout__shape" d="M484 126V154M516 126V154" />
+            <path class="loadout__shape" d="M469 80C461 77 456 88 458 98C460 106 466 108 471 104Z" />
+            <path class="loadout__shape" d="M531 80 C539 77 544 88 542 98 C540 106 534 108 529 104 Z" />
+            <path class="loadout__shape" d="M500 44C480 44 468 58 468 80C468 92 469 100 472 108C474 118 484 127 494 129C496 129.5 498 129.5 500 129.5C502 129.5 504 129.5 506 129C516 127 526 118 528 108C531 100 532 92 532 80C532 58 520 44 500 44Z" />
           </g>
 
           <g class="loadout__detail">
-            <path d="M440 212Q500 226 560 212M446 262Q500 272 554 262M446 298Q500 308 554 298M436 352Q500 366 564 352" />
-            <path d="M444 504Q458 512 474 504M440 584Q457 592 472 584" />
-            <path d="M500 152V352" stroke-dasharray="3 5" />
-            <path d="M493 164H507M493 178H507M493 192H507M493 206H507M493 220H507M493 234H507M493 248H507M493 262H507M493 276H507M493 290H507M493 304H507M493 318H507M493 332H507M493 346H507" />
-            <circle cx="424" cy="184" r="4" />
-            <circle cx="576" cy="184" r="4" />
-            <circle cx="404" cy="290" r="4" />
-            <circle cx="596" cy="290" r="4" />
-            <circle cx="384" cy="352" r="3" />
-            <circle cx="616" cy="352" r="3" />
-            <circle cx="448" cy="360" r="4" />
-            <circle cx="552" cy="360" r="4" />
-            <circle cx="458" cy="512" r="4" />
-            <circle cx="542" cy="512" r="4" />
-            <ellipse cx="500" cy="76" rx="22" ry="20" stroke-dasharray="2 4" />
-            <path d="M474 92Q485 85 496 92Q485 99 474 92ZM504 92Q515 85 526 92Q515 99 504 92Z" />
-            <circle cx="485" cy="92" r="2" class="loadout__dot" />
-            <circle cx="515" cy="92" r="2" class="loadout__dot" />
+            <path d="M487 131C489 142 493 151 496 158" />
+            <path d="M513 131 C511 142 507 151 504 158" />
+            <path d="M494 162C480 159 462 161 446 170" />
+            <path d="M506 162 C520 159 538 161 554 170" />
+            <path d="M498 227C488 241 462 247 441 219" />
+            <path d="M502 227 C512 241 538 247 559 219" />
+            <path d="M443 236L453 241M443 250L454 255M444 264L455 268" />
+            <path d="M557 236 L547 241 M557 250 L546 255 M556 264 L545 268" />
+            <path d="M485 250C483 276 484 332 491 358" />
+            <path d="M515 250 C517 276 516 332 509 358" />
+            <path d="M500 262H485M500 280H484M500 318H487M500 336H489" />
+            <path d="M500 262 H515 M500 280 H516 M500 318 H513 M500 336 H511" />
+            <path d="M456 340C468 358 484 374 497 389" />
+            <path d="M544 340 C532 358 516 374 503 389" />
+            <path d="M410 196Q418 212 432 217" />
+            <path d="M590 196 Q582 212 568 217" />
+            <path d="M426 236C420 254 419 274 421 294" />
+            <path d="M574 236 C580 254 581 274 579 294" />
+            <path d="M397 307Q407 315 419 310" />
+            <path d="M603 307 Q593 315 581 310" />
+            <path d="M405 338C400 352 395 368 391 384" />
+            <path d="M595 338 C600 352 605 368 609 384" />
+            <path d="M379 394Q386 399 392 396" />
+            <path d="M621 394 Q614 399 608 396" />
+            <path d="M372 446V459M378 448V464M384 446V459" />
+            <path d="M628 446 V459 M622 448 V464 M616 446 V459" />
+            <path d="M474 406C474 442 476 472 481 502" />
+            <path d="M526 406 C526 442 524 472 519 502" />
+            <path d="M452 420C450 452 454 482 462 506" />
+            <path d="M548 420 C550 452 546 482 538 506" />
+            <path d="M458 537Q467 542 476 537" />
+            <path d="M542 537 Q533 542 524 537" />
+            <path d="M470 545C468 582 468 620 470 648" />
+            <path d="M530 545 C532 582 532 620 530 648" />
+            <path d="M452 564C452 592 457 620 460 642" />
+            <path d="M548 564 C548 592 543 620 540 642" />
+            <path d="M449 689V694M456 687V694M463 687V694M470 688V694" />
+            <path d="M551 689 V694 M544 687 V694 M537 687 V694 M530 688 V694" />
+            <path d="M473 79Q484 74 495 77" />
+            <path d="M527 79 Q516 74 505 77" />
+            <path d="M497 91L496 103M503 91L504 103M494 106Q500 111 506 106" />
+            <path d="M490 117Q500 120 510 117M494 122Q500 124 506 122" />
+            <path d="M500 152V392" stroke-dasharray="3 5" />
+            <circle cx="424" cy="182" r="4" />
+            <circle cx="576" cy="182" r="4" />
+            <circle cx="406" cy="306" r="4" />
+            <circle cx="594" cy="306" r="4" />
+            <circle cx="387" cy="394" r="3" />
+            <circle cx="613" cy="394" r="3" />
+            <circle cx="452" cy="378" r="4" />
+            <circle cx="548" cy="378" r="4" />
+            <circle cx="467" cy="522" r="4" />
+            <circle cx="533" cy="522" r="4" />
+            <circle cx="463" cy="656" r="3" />
+            <circle cx="537" cy="656" r="3" />
+            <circle cx="466" cy="224" r="1.6" />
+            <circle cx="534" cy="224" r="1.6" />
+            <ellipse cx="500" cy="297" rx="2.4" ry="3.8" />
+            <ellipse cx="467" cy="522" rx="10" ry="8" />
+            <ellipse cx="533" cy="522" rx="10" ry="8" />
+            <ellipse cx="500" cy="66" rx="26" ry="16" stroke-dasharray="2 4" />
+            <path d="M476 89Q484.5 82.5 493 89Q484.5 94 476 89ZM507 89Q515.5 82.5 524 89Q515.5 94 507 89Z" />
+            <circle cx="484.5" cy="88.5" r="2.2" class="loadout__dot" />
+            <circle cx="515.5" cy="88.5" r="2.2" class="loadout__dot" />
             <path d="M500 208L517 218V238L500 248L483 238V218Z" />
           </g>
 
           <g class="loadout__zones">
-            <ellipse class="loadout__zone" data-zone="neural" cx="500" cy="76" rx="22" ry="20" />
-            <path class="loadout__zone" data-zone="optic" d="M474 92Q485 85 496 92Q485 99 474 92ZM504 92Q515 85 526 92Q515 99 504 92Z" />
+            <ellipse class="loadout__zone" data-zone="neural" cx="500" cy="66" rx="26" ry="16" />
+            <path class="loadout__zone" data-zone="optic" d="M476 89Q484.5 82.5 493 89Q484.5 94 476 89ZM507 89Q515.5 82.5 524 89Q515.5 94 507 89Z" />
             <use href="#lo-arm" class="loadout__zone" data-zone="limbs" />
             <use href="#lo-arm" class="loadout__zone" data-zone="limbs" transform="matrix(-1 0 0 1 1000 0)" />
             <path class="loadout__zone" data-zone="power" d="M500 208L517 218V238L500 248L483 238V218Z" />
             <use href="#lo-torso" class="loadout__zone" data-zone="dermal" />
-            <use href="#lo-torso" class="loadout__zone" data-zone="dermal" transform="matrix(-1 0 0 1 1000 0)" />
             <use href="#lo-legs" class="loadout__zone" data-zone="exo" />
             <use href="#lo-legs" class="loadout__zone" data-zone="exo" transform="matrix(-1 0 0 1 1000 0)" />
           </g>

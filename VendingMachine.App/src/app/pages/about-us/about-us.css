@@ -1,0 +1,414 @@
+/* VIKTORMECH // ABOUT
+   Página independente: usa só as variáveis globais (com fallback).
+   Header e footer continuam vindo do CSS global do site. */
+
+.ab {
+  --g: var(--gutter, clamp(20px, 5vw, 72px));
+  --hh: var(--header-height, 64px);
+  --ink: #141414;
+  --paper: #bdbdbd;
+  --steel: #d3d3d3;
+  --soft: #a8a8a8;
+  --dim: #8a8a8a;
+  --red: #ff3b30;
+  --line: #292929;
+  --display: var(--font-display, "Chakra Petch", system-ui, sans-serif);
+  --mono: var(--font-mono, ui-monospace, Menlo, monospace);
+  background: var(--ink);
+  color: var(--steel);
+  overflow-x: clip;
+}
+
+:where(.ab) :is(h1, h2, h3, p) { margin: 0; }
+:where(.ab) section { position: relative; padding: clamp(72px, 10vw, 140px) var(--g); }
+
+.ab-tag { font: 500 12px var(--mono); letter-spacing: 0.24em; color: var(--dim); }
+
+/* 1. HERO */
+.ab-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: clamp(32px, 5vw, 64px);
+  min-height: calc(100vh - var(--hh));
+  padding-top: clamp(48px, 8vw, 96px);
+  background:
+    linear-gradient(to right, rgba(220, 230, 235, 0.05) 1px, transparent 1px) 0 0 / 46px 62px,
+    linear-gradient(to bottom, rgba(220, 230, 235, 0.05) 1px, transparent 1px) 0 0 / 46px 62px,
+    var(--ink);
+}
+
+.ab-hero h1 {
+  color: var(--steel);
+  font: 700 clamp(3.5rem, 14vw, 14rem) / 0.82 var(--display);
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.ab-hero h1 span { display: block; }
+.ab-hero .ab-out { color: transparent; -webkit-text-stroke: 2px var(--steel); }
+.ab-hero h1 i { color: var(--red); font-style: normal; }
+
+.ab-hero__foot {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 5vw, 80px);
+  align-items: start;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.ab-hero__idea {
+  max-width: 34ch;
+  color: var(--red);
+  font: 500 13px / 1.8 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.ab-hero__lead { max-width: 52ch; color: var(--soft); font-size: 15px; line-height: 1.8; }
+
+/* 2. OUR STORY: linha do tempo */
+.ab-story {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 6vw, 96px);
+  border-top: 1px solid var(--line);
+}
+
+.ab-story__head { position: sticky; top: calc(var(--hh) + 32px); align-self: start; }
+
+.ab-story h2,
+.ab-principles h2 {
+  color: #fff;
+  font: 700 clamp(2rem, 4.6vw, 4.25rem) / 1 var(--display);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.ab-story h2 { margin-top: 20px; }
+
+.ab-log {
+  --p: clamp(28px, 4vw, 56px);
+  margin: 0;
+  padding: 0 0 0 var(--p);
+  list-style: none;
+  border-left: 1px solid var(--line);
+  counter-reset: log;
+}
+
+.ab-log li {
+  position: relative;
+  max-width: 56ch;
+  padding-bottom: clamp(36px, 5vw, 64px);
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.ab-log li::before {
+  content: counter(log, decimal-leading-zero);
+  counter-increment: log;
+  display: block;
+  margin-bottom: 10px;
+  color: var(--dim);
+  font: 500 12px var(--mono);
+  letter-spacing: 0.2em;
+}
+
+.ab-log li::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: calc(var(--p) * -1 - 5px);
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--steel);
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.ab-log li:nth-child(n + 3)::after { border-color: var(--red); background: var(--red); }
+
+.ab-log li:last-child {
+  padding-bottom: 0;
+  color: #fff;
+  font: 700 clamp(1.35rem, 2.4vw, 2rem) / 1.2 var(--display);
+  text-transform: uppercase;
+}
+
+/* 3. MORE THAN CHROME: faixa clara invertida */
+.ab-chrome { background: var(--paper); color: var(--ink); }
+
+.ab-chrome h2 {
+  font: 700 clamp(2.75rem, 9.5vw, 9rem) / 0.88 var(--display);
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.ab-chrome__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(24px, 6vw, 96px);
+  margin-top: clamp(40px, 6vw, 80px);
+  padding-top: 28px;
+  border-top: 2px solid var(--ink);
+}
+
+.ab-chrome__lead {
+  font: 700 clamp(1.25rem, 2.2vw, 1.9rem) / 1.2 var(--display);
+  text-transform: uppercase;
+}
+
+.ab-chrome__text { max-width: 56ch; color: #2b2b2b; font-size: 15px; line-height: 1.8; }
+
+.ab-chrome__motto {
+  margin-top: clamp(40px, 6vw, 80px);
+  padding: clamp(24px, 4vw, 44px);
+  background: var(--ink);
+  color: var(--steel);
+  font: 700 clamp(1.1rem, 2.6vw, 2.25rem) / 1.2 var(--display);
+  text-transform: uppercase;
+  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%);
+}
+
+.ab-chrome__motto span { display: block; color: var(--red); }
+
+/* 4. PRINCIPLES: linhas de largura total */
+.ab-principles { padding-block: clamp(56px, 7vw, 96px); }
+.ab-principles h2 { font-size: clamp(1.75rem, 3.6vw, 3rem); }
+
+.ab-principles ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: clamp(32px, 4vw, 56px) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.ab-p {
+  --pad: clamp(20px, 2.5vw, 36px);
+  position: relative;
+  padding: clamp(28px, 3vw, 40px) var(--pad) clamp(32px, 3.5vw, 48px);
+}
+
+.ab-p + .ab-p { border-left: 1px dashed rgba(211, 211, 211, 0.18); }
+
+.ab-p::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: var(--pad);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.ab-p h3 {
+  margin-bottom: 14px;
+  color: #fff;
+  font: 700 clamp(1.25rem, 2.2vw, 1.85rem) / 1.05 var(--display);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.ab-p p { max-width: 40ch; color: var(--soft); font-size: 14px; line-height: 1.65; transition: color 0.3s ease; }
+
+@media (max-width: 900px) {
+  .ab-p + .ab-p { border-left: 0; border-top: 1px dashed rgba(211, 211, 211, 0.18); }
+}
+
+/* 5. THE FUTURE IS PERSONAL */
+.ab-future { border-top: 1px solid var(--line); }
+
+.ab-future h2 {
+  color: #fff;
+  font: 700 clamp(2.75rem, 9.5vw, 9rem) / 0.88 var(--display);
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.ab-future h2 span { display: block; color: var(--red); }
+
+.ab-future__lead {
+  max-width: 30ch;
+  margin-top: clamp(32px, 5vw, 56px);
+  color: #fff;
+  font: 700 clamp(1.25rem, 2.4vw, 2rem) / 1.2 var(--display);
+  text-transform: uppercase;
+}
+
+.ab-future__lines { margin-top: 16px; color: var(--soft); font: 500 14px / 1.9 var(--mono); letter-spacing: 0.08em; }
+.ab-future__lines span { display: block; }
+
+.ab-future__sign {
+  margin-top: clamp(32px, 5vw, 56px);
+  color: var(--red);
+  font: 500 13px / 1.7 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.ab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 28px;
+  padding: 0 28px;
+  border: 1px solid var(--steel);
+  color: var(--steel);
+  font: 500 13px var(--mono);
+  letter-spacing: 0.08em;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.ab-btn:focus-visible { outline: 2px solid var(--red); outline-offset: -6px; }
+
+@media (max-width: 900px) {
+  .ab-hero__foot,
+  .ab-story,
+  .ab-chrome__grid,
+  .ab-principles ul { grid-template-columns: 1fr; }
+  .ab-hero { min-height: auto; }
+  .ab-story__head { position: static; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab * { transition: none !important; }
+}
+
+/* ==========================================================
+   REFINAMENTOS
+   ========================================================== */
+
+/* tipografia e detalhes */
+.ab ::selection { background: var(--red); color: var(--ink); }
+.ab :where(h1, h2, h3) { text-wrap: balance; }
+.ab :where(p, li) { text-wrap: pretty; }
+:where(.ab) section { scroll-margin-top: var(--hh); }
+
+/* alinhamento óptico dos títulos gigantes */
+.ab-hero h1,
+.ab-chrome h2,
+.ab-future h2 { margin-left: -0.04em; }
+
+/* hero: entrada única, linha por linha */
+@keyframes ab-wipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(-0.1em -0.1em -0.1em -0.1em); }
+}
+
+.ab-hero h1 span { animation: ab-wipe 0.9s cubic-bezier(0.7, 0, 0.2, 1) both; }
+.ab-hero h1 span:nth-child(2) { animation-delay: 0.12s; }
+.ab-hero h1 span:nth-child(3) { animation-delay: 0.24s; }
+
+/* "HUMAN" acende com o circuito da marca no hover */
+.ab-hero .ab-out { transition: -webkit-text-stroke-color 0.3s ease; }
+
+.ab-hero h1:hover .ab-out {
+  -webkit-text-stroke-color: var(--red);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='60' fill='none' stroke='%23ff3b30' stroke-width='2'%3E%3Cpath d='M0 15H35L45 25H100M0 45H55L65 35H100M20 0V15M80 60V35'/%3E%3Ccircle cx='35' cy='15' r='3'/%3E%3Ccircle cx='65' cy='35' r='3'/%3E%3C/svg%3E") 0 0 / 100px 60px;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* story: parágrafo de abertura em destaque; linha e nós acompanham o scroll */
+.ab-log { position: relative; }
+.ab-log li:first-child { color: var(--steel); font-size: 16px; }
+.ab-log li:nth-child(n + 3) { --node: var(--red); }
+
+@supports (animation-timeline: view()) {
+  @keyframes ab-draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes ab-node {
+    from { background: var(--ink); transform: scale(0.5); }
+    to { background: var(--node, var(--steel)); transform: scale(1); }
+  }
+
+  .ab-log::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -1px;
+    width: 1px;
+    background: var(--red);
+    transform-origin: top;
+    animation: ab-draw linear both;
+    animation-timeline: view();
+    animation-range: cover 15% cover 65%;
+  }
+
+  .ab-log li::after {
+    animation: ab-node linear both;
+    animation-timeline: view();
+    animation-range: cover 25% cover 50%;
+  }
+}
+
+/* chrome: grade da marca, canto cortado e barra vermelha no lema */
+.ab-chrome {
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 20, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 20, 0.06) 1px, transparent 1px);
+  background-size: 46px 62px;
+  clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 40px, 100% 100%, 0 100%);
+}
+
+.ab-chrome__motto { box-shadow: inset 4px 0 0 var(--red); }
+
+/* principles: o vermelho varre a linha da esquerda para a direita */
+.ab-p {
+  background: linear-gradient(var(--red), var(--red)) no-repeat 0 100% / 100% 0;
+  transition: background-size 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.ab-p h3 { transition: color 0.3s ease 0.05s, transform 0.4s ease; }
+.ab-p p { transition: color 0.3s ease 0.05s; }
+
+@media (hover: hover) {
+  .ab-p:is(:hover, :focus-within) { background-size: 100% 100%; }
+  .ab-p:is(:hover, :focus-within) :is(h3, p) { color: var(--ink); }
+}
+
+/* future: indicador de status e botão com varredura */
+.ab-future__sign { display: flex; align-items: center; gap: 12px; }
+
+.ab-future__sign::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: ab-blink 2.4s ease-in-out infinite;
+}
+
+@keyframes ab-blink { 50% { opacity: 0.25; } }
+
+.ab-btn {
+  background: linear-gradient(var(--red), var(--red)) no-repeat 0 0 / 0 100%;
+  transition: background-size 0.35s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.ab-btn:hover { background-size: 100% 100%; border-color: var(--red); color: var(--ink); }
+.ab-btn:active { transform: translateY(1px); }
+
+/* mobile pequeno */
+@media (max-width: 560px) {
+  .ab-hero .ab-out { -webkit-text-stroke-width: 1.5px; }
+  .ab-log { --p: 24px; }
+  .ab-btn { width: 100%; }
+}
+
+/* movimento reduzido: tudo estático e visível */
+@media (prefers-reduced-motion: reduce) {
+  .ab *,
+  .ab *::before,
+  .ab *::after { animation: none !important; transition: none !important; }
+  .ab-log::before { transform: none; }
+}
